@@ -29,8 +29,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white`}
         suppressHydrationWarning
       >
-        <Header />
-        {children}
+        <div className="relative">
+          {children}
+        </div>
       </body>
     </html>
   );

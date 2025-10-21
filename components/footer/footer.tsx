@@ -1,9 +1,11 @@
+'use client';
+
 // components/ui/footer.tsx
 
 import React, { useState, type FC, type ReactNode } from 'react';
 import { cn } from '@/lib/utils'; // Assumes you have a `cn` utility
-import { Input } from '@/components/ui/input'; // Assumes shadcn Input
-import { Button } from '@/components/ui/button'; // Assumes shadcn Button
+import { Input } from '@/components/footer/input'; // Assumes shadcn Input
+import { Button } from '@/components/footer/button'; // Assumes shadcn Button
 
 /**
  * Props for the Footer component.
@@ -53,7 +55,7 @@ export const Footer: FC<FooterProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [subscriptionStatus, setSubscriptionStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  const handleSubscribe = async (event: React.FormEvent) => {
+  const handleSubscribe = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!email || !onSubscribe || isSubmitting) return;
 
@@ -130,7 +132,7 @@ export const Footer: FC<FooterProps> = ({
                 type="email"
                 placeholder="Your email address"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
                 disabled={isSubmitting || subscriptionStatus !== 'idle'}
                 required
                 aria-label="Email for newsletter"
